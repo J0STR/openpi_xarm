@@ -710,6 +710,34 @@ _CONFIGS = [
         num_train_steps=20_000,
         keep_period=5000,
     ),
+    TrainConfig(
+            name="pi05_sort_sockets",
+            model=pi0_config.Pi0Config(pi05=True, action_horizon=15),
+    
+            data=LeRobotXArmDataConfig(
+                repo_id="JoSTR/sort_socket_20260921_144353",
+                base_config=DataConfig(
+                    prompt_from_task=True, # This enables LeRobot 3.0 task loading
+                ),
+            ),
+            weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),        
+            num_train_steps=20_000,
+            keep_period=5000,
+        ),
+    TrainConfig(
+            name="pi05_stahlwille",
+            model=pi0_config.Pi0Config(pi05=True, action_horizon=15),
+    
+            data=LeRobotXArmDataConfig(
+                repo_id="JoSTR/pick_socket",
+                base_config=DataConfig(
+                    prompt_from_task=True, # This enables LeRobot 3.0 task loading
+                ),
+            ),
+            weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),        
+            num_train_steps=20_000,
+            keep_period=5000,
+        ),
     #
     # Inference Aloha configs.
     #
